@@ -1,0 +1,18 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    environment:
+      MONGO_INITDB_DATABASE: ${AEROSENSE_MONGO_DATABASE:-aerosense}
+      MONGO_INITDB_ROOT_USERNAME: ${AEROSENSE_MONGO_USER:-aerosense}
+      MONGO_INITDB_ROOT_PASSWORD: ${AEROSENSE_MONGO_PASSWORD:-aerosense-local}
+    ports:
+      - "${AEROSENSE_MONGO_PORT:-27017}:27017"
+
+  artemis:
+    image: apache/activemq-artemis:2.33.0
+    environment:
+      ARTEMIS_USER: ${AEROSENSE_ARTEMIS_USER:-aerosense}
+      ARTEMIS_PASSWORD: ${AEROSENSE_ARTEMIS_PASSWORD:-aerosense-local}
+    ports:
+      - "${AEROSENSE_ARTEMIS_PORT:-61616}:61616"
+      - "${AEROSENSE_ARTEMIS_CONSOLE_PORT:-8161}:8161"
